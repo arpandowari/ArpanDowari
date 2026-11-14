@@ -1386,6 +1386,27 @@ a:hover, a:focus {
   border: 1px solid var(--color-border) !important;
 }
 
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb {
+  width: 170px !important;
+  height: 56px !important;
+  background-color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .timeline > li > .timeline-panel .timeline-body .timeline-body-thumb img {
   width: 100% !important;
   height: 100% !important;
@@ -1395,6 +1416,18 @@ a:hover, a:focus {
   border: none !important;
   object-fit: cover !important;
   display: block !important;
+}
+
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb img,
+.timeline-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+  background: transparent !important;
 }
 
 .timeline > li > .timeline-panel .timeline-body::after {
@@ -1944,6 +1977,14 @@ textarea.form-control {
 
   .hero-job {
     font-size: 16px !important;
+  }
+
+  .timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb {
+    float: none !important;
+    display: flex !important;
+    margin: 0 0 14px 0 !important;
+    width: 170px !important;
+    max-width: 100% !important;
   }
 
   .hero-job-desc {

@@ -1,6 +1,6 @@
-# Arpan Dowari - Full-Stack Web Developer Portfolio
+# Arpan Dowari - Web Developer Portfolio
 
-Personal developer portfolio of **Arpan Dowari**, Full-Stack Web Developer at **InfoSky Solutions** (Dum Dum, Kolkata).
+Personal developer portfolio of **Arpan Dowari**, Web Developer at **InfoSky Solutions** (Dum Dum, Kolkata).
 
 - **Live Website:** [https://arpandowari.github.io/ArpanDowari/](https://arpandowari.github.io/ArpanDowari/)
 - **Current Company:** [InfoSky Solutions](https://www.infoskysolutions.com/) (51/44, Dum Dum Road, Kolkata - 700074)
@@ -9,7 +9,7 @@ Personal developer portfolio of **Arpan Dowari**, Full-Stack Web Developer at **
 
 ## 🚀 Professional Role & Employment
 - **Company:** InfoSky Solutions, Dum Dum, Kolkata (Est. 2009)
-- **Role:** Full-Stack Web Developer
+- **Role:** Web Developer
 - **Joined:** 16 March 2026 – Present
 - **Responsibilities:** Enterprise web applications, custom PHP & Laravel architecture, MySQL database design, RESTful APIs, and technical on-page SEO optimization.
 

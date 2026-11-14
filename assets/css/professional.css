@@ -309,13 +309,17 @@ a:hover, a:focus {
 }
 
 /* ===================================================================
-   HERO SECTION (SOLID MIDNIGHT SLATE)
+   HERO SECTION (PROFESSIONAL TECH IMAGE OVERLAY & SOLID ACTIONS)
    =================================================================== */
 .hero {
-  background-color: var(--color-dark) !important;
-  background-image: none !important;
+  background-color: #0b1120 !important;
+  background-image: linear-gradient(180deg, rgba(11, 17, 32, 0.78) 0%, rgba(15, 23, 42, 0.88) 55%, rgba(15, 23, 42, 0.96) 100%), url('../img/hero.jpg') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   min-height: calc(100vh - 70px) !important;
-  padding: 100px 0 80px !important;
+  padding: 110px 0 90px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -323,14 +327,24 @@ a:hover, a:focus {
   overflow: hidden !important;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.16) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .hero::after {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
+  z-index: 2;
 }
 
 .hero-content {
@@ -346,14 +360,17 @@ a:hover, a:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--color-dark-surface);
-  border: 1px solid var(--color-dark-border);
-  color: #94a3b8;
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #cbd5e1;
   font-size: 13px;
   font-weight: 600;
-  padding: 7px 18px;
+  padding: 8px 20px;
   border-radius: var(--radius-full);
   margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .hero-badge i {
@@ -362,11 +379,12 @@ a:hover, a:focus {
 }
 
 .hero-content h1 {
-  font-size: 52px !important;
+  font-size: 54px !important;
   font-weight: 800 !important;
-  color: var(--color-text-white) !important;
+  color: #ffffff !important;
   margin: 0 0 16px 0 !important;
   letter-spacing: -0.03em !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6) !important;
 }
 
 .hero-job {
@@ -376,81 +394,97 @@ a:hover, a:focus {
   margin: 0 0 16px 0 !important;
   letter-spacing: 1px !important;
   font-family: 'Fira Code', monospace !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
 }
 
 .hero-job-desc {
   font-size: 16px !important;
-  color: #94a3b8 !important;
-  line-height: 1.7 !important;
-  max-width: 720px !important;
-  margin: 0 auto 32px auto !important;
+  color: #cbd5e1 !important;
+  line-height: 1.75 !important;
+  max-width: 740px !important;
+  margin: 0 auto 34px auto !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
 }
 
 .hero-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
 }
 
+.hero-actions .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 48px !important;
+  line-height: 48px !important;
+  padding: 0 26px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  border: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+.hero-actions .btn i {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+/* Button 1: Solid Royal Blue (Projects) */
 .btn-hero-primary {
-  background-color: var(--color-primary) !important;
-  color: var(--color-text-white) !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  padding: 13px 28px !important;
-  border-radius: var(--radius-sm) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
-  border: none !important;
-  transition: var(--transition) !important;
-  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4) !important;
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.45) !important;
 }
 
-.btn-hero-primary:hover {
-  background-color: var(--color-primary-hover) !important;
-  color: var(--color-text-white) !important;
-  transform: translateY(-2px);
+.btn-hero-primary:hover,
+.btn-hero-primary:focus {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6) !important;
 }
 
-.btn-hero-outline {
-  background-color: transparent !important;
-  color: var(--color-text-white) !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  padding: 12px 26px !important;
-  border-radius: var(--radius-sm) !important;
-  border: 1px solid var(--color-dark-border) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
-  transition: var(--transition) !important;
+/* Button 2: Solid High-Contrast Pure White (Resume) */
+.btn-hero-outline,
+.btn-hero-white {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25) !important;
 }
 
-.btn-hero-outline:hover {
-  background-color: var(--color-dark-surface) !important;
-  border-color: #64748b !important;
-  color: var(--color-text-white) !important;
+.btn-hero-outline:hover,
+.btn-hero-outline:focus,
+.btn-hero-white:hover,
+.btn-hero-white:focus {
+  background: #f1f5f9 !important;
+  color: #1d4ed8 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4) !important;
 }
 
+/* Button 3: Solid Royal Violet (ArpaVibe) */
 .btn-hero-purple {
-  background-color: var(--color-purple) !important;
-  color: var(--color-text-white) !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  padding: 13px 26px !important;
-  border-radius: var(--radius-sm) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
-  border: none !important;
-  transition: var(--transition) !important;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35) !important;
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45) !important;
 }
 
-.btn-hero-purple:hover {
-  background-color: #6d28d9 !important;
-  color: var(--color-text-white) !important;
-  transform: translateY(-2px);
+.btn-hero-purple:hover,
+.btn-hero-purple:focus {
+  background: #8b5cf6 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6) !important;
 }
 
 .home-arrow-down {
@@ -1352,6 +1386,27 @@ a:hover, a:focus {
   border: 1px solid var(--color-border) !important;
 }
 
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb {
+  width: 170px !important;
+  height: 56px !important;
+  background-color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .timeline > li > .timeline-panel .timeline-body .timeline-body-thumb img {
   width: 100% !important;
   height: 100% !important;
@@ -1361,6 +1416,18 @@ a:hover, a:focus {
   border: none !important;
   object-fit: cover !important;
   display: block !important;
+}
+
+.timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb img,
+.timeline-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+  background: transparent !important;
 }
 
 .timeline > li > .timeline-panel .timeline-body::after {
@@ -1890,6 +1957,18 @@ textarea.form-control {
   .hero {
     padding: 70px 0 60px !important;
     min-height: auto !important;
+    background-attachment: scroll !important;
+  }
+
+  .hero-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .hero-actions .btn {
+    width: 100% !important;
+    max-width: 320px !important;
   }
 
   .hero-content h1 {
@@ -1898,6 +1977,14 @@ textarea.form-control {
 
   .hero-job {
     font-size: 16px !important;
+  }
+
+  .timeline > li > .timeline-panel .timeline-body .timeline-body-thumb.timeline-logo-thumb {
+    float: none !important;
+    display: flex !important;
+    margin: 0 0 14px 0 !important;
+    width: 170px !important;
+    max-width: 100% !important;
   }
 
   .hero-job-desc {
