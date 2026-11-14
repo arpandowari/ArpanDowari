@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /assets/img/
+Allow: /assets/Arpan_Dowari%20CV.pdf
+
+# Google Image Search
+User-agent: Googlebot-Image
+Allow: /assets/img/
+
+# Sitemap location
+Sitemap: https://arpandowari.github.io/ArpanDowari/sitemap.xml
