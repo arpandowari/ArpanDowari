@@ -309,11 +309,11 @@ a:hover, a:focus {
 }
 
 /* ===================================================================
-   HERO SECTION (PROFESSIONAL TECH IMAGE OVERLAY & SOLID ACTIONS)
+   HERO SECTION (BLACKISH EFFECT ON IMAGE & SOLID ACTIONS)
    =================================================================== */
 .hero {
-  background-color: #0b1120 !important;
-  background-image: linear-gradient(180deg, rgba(11, 17, 32, 0.58) 0%, rgba(15, 23, 42, 0.75) 55%, rgba(15, 23, 42, 0.92) 100%), url('../img/hero.jpg') !important;
+  background-color: #000000 !important;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(10, 10, 10, 0.70) 50%, rgba(5, 5, 5, 0.94) 100%), url('../img/hero.jpg') !important;
   background-position: center top !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -328,20 +328,15 @@ a:hover, a:focus {
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.16) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 1;
+  display: none !important;
 }
 
 .hero::after {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
   z-index: 2;
@@ -360,14 +355,18 @@ a:hover, a:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+  background-color: rgba(18, 18, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #cbd5e1;
+  color: #e2e8f0;
   font-size: 13px;
   font-weight: 600;
   padding: 8px 20px;
+  border-radius: var(--radius-full);
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
   border-radius: var(--radius-full);
   margin-bottom: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -495,9 +494,9 @@ a:hover, a:focus {
    STATS HIGHLIGHT RIBBON (SOLID METRIC BAR)
    =================================================================== */
 .stats-ribbon {
-  background-color: var(--color-dark-surface) !important;
-  border-top: 1px solid var(--color-dark-border) !important;
-  border-bottom: 1px solid var(--color-dark-border) !important;
+  background-color: #0d0d0d !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   padding: 30px 0 !important;
   position: relative !important;
   z-index: 2 !important;
