@@ -313,13 +313,13 @@ a:hover, a:focus {
    =================================================================== */
 .hero {
   background-color: #0b1120 !important;
-  background-image: linear-gradient(180deg, rgba(11, 17, 32, 0.78) 0%, rgba(15, 23, 42, 0.88) 55%, rgba(15, 23, 42, 0.96) 100%), url('../img/hero.jpg') !important;
-  background-position: center center !important;
+  background-image: linear-gradient(180deg, rgba(11, 17, 32, 0.58) 0%, rgba(15, 23, 42, 0.75) 55%, rgba(15, 23, 42, 0.92) 100%), url('../img/hero.jpg') !important;
+  background-position: center top !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+  background-attachment: scroll !important;
   min-height: calc(100vh - 70px) !important;
-  padding: 110px 0 90px !important;
+  padding: 100px 0 90px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;

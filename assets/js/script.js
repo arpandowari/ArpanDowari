@@ -202,7 +202,7 @@ $(function () {
 
 
 var typed = new Typed(".typing", {
-    strings: ["Full-Stack Web Developer", "PHP & Laravel Developer", "Backend & API Engineer", "MySQL Database Specialist", "BCA Scholar"],
+    strings: ["Web Developer", "Web Developer at InfoSky Solutions", "PHP & Laravel Developer", "Backend & API Engineer", "MySQL Database Specialist"],
     typeSpeed: 60,
     BackSpeed: 60,
     loop: true

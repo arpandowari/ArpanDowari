@@ -86,7 +86,7 @@ function initTypingAnimation() {
     const typingElement = document.querySelector('.typing');
     if (!typingElement) return;
     
-    const words = ['FULL-STACK DEVELOPER', 'LARAVEL DEVELOPER', 'PHP DEVELOPER', 'WEB DEVELOPER'];
+    const words = ['WEB DEVELOPER', 'WEB DEVELOPER IN KOLKATA', 'LARAVEL DEVELOPER', 'PHP DEVELOPER'];
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
