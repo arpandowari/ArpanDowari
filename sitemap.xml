@@ -8,35 +8,25 @@
     <priority>1.00</priority>
     <image:image>
       <image:loc>https://arpandowari.github.io/ArpanDowari/assets/img/arpan-dowari-web-developer.jpg</image:loc>
-      <image:title>Arpan Dowari - Full-Stack Web Developer at InfoSky Solutions Kolkata &amp; Dum Dum</image:title>
-      <image:caption>Arpan Dowari, Full-Stack Web Developer at InfoSky Solutions (Dum Dum, Kolkata), specializing in PHP, Laravel, MySQL, and SEO web development</image:caption>
-      <image:geo_location>Dum Dum, Kolkata, West Bengal, India</image:geo_location>
+
+
+
     </image:image>
     <image:image>
       <image:loc>https://arpandowari.github.io/ArpanDowari/assets/img/infosky-logo.png</image:loc>
-      <image:title>InfoSky Solutions - Best Web Development &amp; SEO Company in Dum Dum Kolkata</image:title>
-      <image:caption>InfoSky Solutions Dum Dum Kolkata Web Development and Software Company</image:caption>
-      <image:geo_location>Dum Dum, Kolkata, West Bengal, India</image:geo_location>
+
+
+
     </image:image>
     <image:image>
       <image:loc>https://arpandowari.github.io/ArpanDowari/assets/img/arpan-avatar-square.jpg</image:loc>
-      <image:title>Arpan Dowari Developer Profile Kolkata</image:title>
-      <image:caption>Arpan Dowari - Full-Stack Developer Avatar</image:caption>
+
+
     </image:image>
     <image:image>
       <image:loc>https://arpandowari.github.io/ArpanDowari/assets/img/arpavibe-banner.jpg</image:loc>
-      <image:title>ArpaVibe - Stream Music by Mood App by Arpan Dowari</image:title>
-      <image:caption>ArpaVibe Music Player App for Android &amp; Web</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://arpandowari.github.io/ArpanDowari/index.html</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://arpandowari.github.io/ArpanDowari/assets/img/arpan-dowari-web-developer.jpg</image:loc>
-      <image:title>Arpan Dowari - Best Web Developer in Kolkata &amp; Dum Dum</image:title>
+
+
     </image:image>
   </url>
   <url>
@@ -45,4 +35,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
+  <url><loc>https://arpandowari.github.io/ArpanDowari/blog/</loc></url>
+  <url><loc>https://arpandowari.github.io/ArpanDowari/blog/epp-response-codes-php/</loc></url>
 </urlset>
