@@ -2387,7 +2387,7 @@ h2, .site-section h2, .section-diff-title h2 {
   #reviews .testimonial-card { padding:15px; }
 }
 /* Original flat line icons for interface sections, independent of legacy icon-font styles. */
-.main-service .interface-icon,.feature-about .interface-icon,.contact-info-card .interface-icon { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; margin:0 0 12px; color:var(--color-primary); background:none; border:0; border-radius:0; box-shadow:none; flex-shrink:0; }
+.main-service .interface-icon,.feature-about .interface-icon,.contact-info-card .interface-icon { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; margin:0 0 12px; color:var(--color-primary); background:none; border:0; border-radius:0; box-shadow:none; flex-shrink:0; }
 .feature-about .interface-icon { margin:0 auto 12px; }
 .main-service .interface-icon svg,.feature-about .interface-icon svg,.contact-info-card .interface-icon svg { display:block; width:100%; height:100%; }
 
