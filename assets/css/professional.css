@@ -2270,3 +2270,13 @@ h2, .site-section h2, .section-diff-title h2 {
   #primary-navigation .navbar-nav > .nav-btn-resume,
   #primary-navigation .navbar-nav > .nav-btn-arpavibe { margin-top: 5px; }
 }
+
+/* ArpaToon project card: static brand text, no external embeds. */
+#works .project-card-media--social {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; background: #111827; color: #fff; text-align: center; padding: 16px;
+}
+#works .project-social-label { font-size: clamp(22px, 3vw, 32px); font-weight: 600; }
+#works .project-social-platforms { font-size: 12px; color: #cbd5e1; }
+#works .project-social-links { display: flex; flex-wrap: wrap; column-gap: 16px; margin-top: auto; }
+#works .project-social-links .project-details { margin-top: 0; }
