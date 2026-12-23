@@ -2388,3 +2388,41 @@ h2, .site-section h2, .section-diff-title h2 {
 .main-service .interface-icon,.feature-about .interface-icon,.contact-info-card .interface-icon { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; margin:0 0 12px; color:var(--color-primary); background:none; border:0; border-radius:0; box-shadow:none; flex-shrink:0; }
 .feature-about .interface-icon { margin:0 auto 12px; }
 .main-service .interface-icon svg,.feature-about .interface-icon svg,.contact-info-card .interface-icon svg { display:block; width:100%; height:100%; }
+
+/* Neutral heading typography and legacy Bootstrap modal reset. */
+body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+.site-section h2 { font-size: clamp(24px, 3vw, 31px) !important; font-weight: 600 !important; color: #172434 !important; text-transform: none !important; }
+.site-section h3,.site-section h4 { font-weight: 600 !important; text-transform: none !important; }
+.site-section .section-subtitle { color: #536273 !important; font-size: 15px !important; font-weight: 400 !important; line-height: 1.6; margin: 0 auto 30px !important; max-width: 760px; text-transform: none !important; }
+.site-section .section-subtitle span,.section-diff-title p {
+  display: inline !important; background: transparent !important; color: #536273 !important;
+  font: inherit !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  letter-spacing: normal !important; text-transform: none !important;
+}
+.site-section .section-subtitle span:before,.site-section .section-subtitle span:after,.section-diff-title p:before,.section-diff-title p:after { display: none !important; content: none !important; }
+.hero-job,.typing { font-family: inherit !important; font-weight: 600 !important; letter-spacing: normal !important; }
+.project-modal { z-index: 1070 !important; }
+.modal-backdrop { z-index: 1060 !important; }
+body.modal-open .wp { display: none !important; }
+/* The old stylesheet imposed a 400px header and 100% wide buttons. */
+.project-modal .modal-dialog { width: min(760px, calc(100% - 32px)); margin: 24px auto !important; }
+.project-modal .modal-content { display: flex; flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+.project-modal .modal-header { height: auto !important; min-height: 0 !important; flex: 0 0 auto; align-items: flex-start; padding: 18px 22px !important; }
+.project-modal .modal-title { color: #172434 !important; font-weight: 600 !important; line-height: 1.35 !important; font-size: 20px !important; }
+.project-modal .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 22px !important; }
+.project-modal .modal-footer { flex: 0 0 auto; padding: 12px 22px !important; justify-content: flex-end; }
+.project-modal .modal-footer .btn { width: auto !important; min-width: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; white-space: normal !important; }
+.project-modal .project-detail-section h5 { font-weight: 600 !important; color: #172434; }
+.project-modal-image { margin-bottom: 16px; }
+.project-modal-image .project-illustration { height: 90px; width: 128px; margin: 12px auto; }
+@media (max-width:575px) {
+  .project-modal .modal-dialog { width: calc(100% - 16px); margin: 8px auto !important; }
+  .project-modal .modal-content { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .project-modal .modal-header,.project-modal .modal-body,.project-modal .modal-footer { padding: 12px 14px !important; }
+  .project-modal .modal-footer .btn { flex: 1 1 auto; max-width: 100%; }
+  .project-modal .modal-title { font-size: 17px !important; }
+  .site-section .section-subtitle { font-size: 14px !important; padding: 0 8px; }
+}
