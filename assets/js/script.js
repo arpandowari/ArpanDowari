@@ -110,94 +110,33 @@ $(function () {
       }]
     });
 
-//shuffle.js
-    var shuffleme = (function( $ ) {
-      'use strict';
-          var $grid = $('#grid'), //locate what we want to sort 
-          $filterOptions = $('.portfolio-sorting li'),  //locate the filter categories
-
-      init = function() {
-
-        // None of these need to be executed synchronously
-        setTimeout(function() {
-          listen();
-          setupFilters();
-        }, 100);
-
-        // instantiate the plugin
-        $grid.shuffle({
-          itemSelector: '[class*="col-"]', 
-           group: Shuffle.ALL_ITEMS, 
+// Project gallery: native layout and accessible category filters.
+    var projectGrid = document.querySelector('#grid.project-grid');
+    if (projectGrid) {
+      var projectFilters = document.querySelectorAll('#works .project-filter');
+      var projectCards = projectGrid.querySelectorAll('.project-card');
+      var projectStatus = document.getElementById('project-filter-status');
+      function filterProjects(group) {
+        var count = 0;
+        projectCards.forEach(function(card) {
+          var visible = group === 'all' || card.getAttribute('data-group') === group;
+          card.hidden = !visible;
+          if (visible) count++;
         });
-      },
-
-        
-      // Set up button clicks
-      setupFilters = function() {
-        var $btns = $filterOptions.children();
-        $btns.on('click', function(e) {
-          e.preventDefault();
-          var $this = $(this),
-              isActive = $this.hasClass( 'active' ),
-              group = isActive ? 'all' : $this.data('group');
-
-          // Hide current label, show current label in title
-          if ( !isActive ) {
-            $('.portfolio-sorting li a').removeClass('active');
-          }
-
-          $this.toggleClass('active');
-
-          // Filter elements
-          $grid.shuffle( 'shuffle', group );
+        projectFilters.forEach(function(button) {
+          var active = button.getAttribute('data-group') === group;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
         });
-
-        $btns = null;
-      },
-
-      // Re layout shuffle when images load. This is only needed
-      // below 768 pixels because the .picture-item height is auto and therefore
-      // the height of the picture-item is dependent on the image
-      // I recommend using imagesloaded to determine when an image is loaded
-      // but that doesn't support IE7
-      listen = function() {
-        var debouncedLayout = $.throttle( 300, function() {
-          $grid.shuffle('update');
+        if (projectStatus) projectStatus.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
+      }
+      projectFilters.forEach(function(button) {
+        button.addEventListener('click', function() {
+          filterProjects(button.getAttribute('data-group'));
         });
-
-        // Get all images inside shuffle
-        $grid.find('img').each(function() {
-          var proxyImage;
-
-          // Image already loaded
-          if ( this.complete && this.naturalWidth !== undefined ) {
-            return;
-          }
-
-          // If none of the checks above matched, simulate loading on detached element.
-          proxyImage = new Image();
-          $( proxyImage ).on('load', function() {
-            $(this).off('load');
-            debouncedLayout();
-          });
-
-          proxyImage.src = this.src;
-        });
-
-        // Because this method doesn't seem to be perfect.
-        setTimeout(function() {
-          debouncedLayout();
-        }, 500);
-      };      
-
-      return {
-        init: init
-      };
-    }( jQuery ));
-
-    if($('#grid').length >0 ) { 
-      shuffleme.init(); //filter portfolio
-    };
+      });
+      filterProjects('all');
+    }
 }());
 
 
