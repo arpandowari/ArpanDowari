@@ -443,7 +443,7 @@ a:hover, a:focus {
 .btn-hero-primary:focus {
   background: #2563eb !important;
   color: #ffffff !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -461,7 +461,7 @@ a:hover, a:focus {
 .btn-hero-white:focus {
   background: #f1f5f9 !important;
   color: #1d4ed8 !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -476,7 +476,7 @@ a:hover, a:focus {
 .btn-hero-purple:focus {
   background: #475569 !important;
   color: #ffffff !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -572,7 +572,7 @@ a:hover, a:focus {
 .main-service:hover {
   border-color: var(--color-primary) !important;
   box-shadow: none !important;
-  transform: translateY(-3px) !important;
+  transform: none !important;
 }
 
 .main-service .rectangle,
@@ -666,7 +666,7 @@ a:hover, a:focus {
   background-color: var(--color-primary-hover) !important;
   color: var(--color-text-white) !important;
   box-shadow: none !important;
-  transform: translateY(-2px);
+  transform: none !important;
 }
 
 /* ===================================================================
@@ -777,7 +777,7 @@ a:hover, a:focus {
 .feature-about:hover {
   border-color: var(--color-primary) !important;
   box-shadow: none !important;
-  transform: translateY(-4px) !important;
+  transform: none !important;
 }
 
 .feature-about .rectangle {
@@ -1047,7 +1047,7 @@ a:hover, a:focus {
   background-color: #eff6ff !important;
   color: var(--color-primary) !important;
   border-color: #bfdbfe !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
 }
 
 .section-services .carousel-indicators a.active,
@@ -1301,7 +1301,7 @@ a:hover, a:focus {
 .timeline > li > .timeline-panel:hover {
   border-color: var(--color-primary) !important;
   box-shadow: none !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
 }
 
 /* Remove all legacy triangle / diamond pointers */
@@ -1704,7 +1704,7 @@ textarea.form-control {
 .btn-inverted:focus {
   background-color: var(--color-primary-hover) !important;
   color: var(--color-text-white) !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -1838,7 +1838,7 @@ textarea.form-control {
   background-color: var(--color-primary) !important;
   border-color: var(--color-primary) !important;
   color: #ffffff !important;
-  transform: translateY(-2px);
+  transform: none !important;
 }
 
 .section-networks .rectangle i {
@@ -1891,7 +1891,7 @@ textarea.form-control {
 
 .wp a:hover {
   background-color: #1ebe57 !important;
-  transform: translateY(-2px);
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -2325,3 +2325,42 @@ h2, .site-section h2, .section-diff-title h2 {
   .project-modal .modal-title { font-size: 18px !important; }
   .project-modal .modal-footer .btn { flex: 1; text-align:center; min-width: 0; }
 }
+
+/* Flat interaction: no lift, decorative outlined icon boxes or badge pills. */
+.hero-availability { color: #cbd5e1; font-size: 14px; font-weight: 400; line-height: 1.5; margin: 0 0 18px; text-transform: none; }
+.main-service:hover,.feature-about:hover,.timeline > li > .timeline-panel:hover,
+#works .project-card:hover,#works .project-card:focus-within,.contact-info-card:hover {
+  border-color: var(--color-border) !important; transform: none !important; box-shadow: none !important;
+}
+.main-service:hover { background-color: var(--color-bg) !important; }
+.feature-about:hover,.timeline > li > .timeline-panel:hover { background-color: var(--color-surface) !important; }
+.contact-info-card:hover { background-color: var(--color-bg) !important; }
+#works .project-details:hover { border-color: var(--color-border) !important; }
+#works .project-filter:not(.active):hover { border-color: var(--color-border) !important; }
+.main-service .rectangle,.main-service.text-left .rectangle,.main-service.text-right .rectangle,
+.feature-about .rectangle { width: auto !important; height: auto !important; min-width: 0; min-height: 0; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.main-service .rectangle i,.feature-about .rectangle i { font-size: 24px !important; color: var(--color-primary) !important; }
+.section-networks .rectangle,.section-networks .rectangle:hover { background: transparent !important; border: none !important; border-radius: 0 !important; transform: none !important; }
+.section-networks .rectangle:hover { color: #fff !important; }
+.skill-tag,.skill-tag:hover { border: 0 !important; background: transparent !important; color: var(--color-primary) !important; font-size: 13px; font-weight: 400; border-radius: 0 !important; padding: 2px 6px !important; margin: 0; }
+.timeline > li > .timeline-panel .timeline-heading .timeline-date { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+.timeline > li > .timeline-panel .timeline-heading .timeline-date p { font-weight: 500 !important; text-transform: none !important; }
+.timeline-start .rectangle,.timeline-end .rectangle { background: var(--color-surface) !important; color: var(--color-dark) !important; border: 0 !important; border-radius: 0 !important; font-weight: 600 !important; text-transform: none !important; padding: 6px 10px !important; }
+.timeline-start .rectangle span,.timeline-end .rectangle span { color: var(--color-dark) !important; }
+@media(max-width:575px){ .hero-availability { font-size: 12px; margin-bottom: 14px; } }
+
+/* Original schematic project illustrations, intentionally not screenshots. */
+#works .project-card-media:has(.project-illustration),
+.project-modal-image:has(.project-illustration) { display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #1d4ed8; }
+#works .project-illustration { display: block; width: 66%; height: 80%; max-width: 210px; }
+.project-modal-image .project-illustration { display:block; width: 130px; height: 112px; margin: 24px auto; }
+.section-reviews .testimonial-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:28px; text-align:left; }
+.testimonial-card { display:flex; flex-direction:column; justify-content:space-between; border:1px solid var(--color-border); background:var(--color-surface); border-radius:4px; padding:20px; min-width:0; box-shadow:none; }
+.testimonial-card blockquote { margin:0 0 16px; padding:0; border:0; font-size:14px; font-style:normal; line-height:1.65; color:var(--color-text-muted); }
+.testimonial-card footer { border-top:1px solid var(--color-border); padding:12px 0 0; background:transparent; }
+.testimonial-card cite { display:block; color:var(--color-dark); font-size:15px; font-style:normal; font-weight:600; }
+.testimonial-card footer span { display:block; margin-top:3px; color:var(--color-text-muted); font-size:12px; }
+.review-profile-link { text-align:center; margin:22px 0 0; }
+.review-profile-link a { color:var(--color-primary); text-decoration:underline; }
+@media(max-width:991px){ .section-reviews .testimonial-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:575px){ .section-reviews .testimonial-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .testimonial-card { padding:16px; } }
