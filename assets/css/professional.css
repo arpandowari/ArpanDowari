@@ -2436,3 +2436,7 @@ body.modal-open .wp { display: none !important; }
 #contact .contact-card-grid .contact-info-card { flex:1; min-width:0; margin:0; padding:20px 16px; text-align:center; display:flex; flex-direction:column; align-items:center; }
 #contact .contact-card-grid .contact-info-card p { overflow-wrap:anywhere; }
 @media (max-width:767px) { #contact .contact-card-grid { grid-template-columns:minmax(0,1fr); gap:12px; } }
+
+/* Original project concept imagery: preserve responsive modal scroll layout. */
+.project-modal-image--concept img { width: 100%; height: auto; aspect-ratio: 16/9; max-height: 300px; object-fit: cover; object-position: center; }
+.project-modal-image--concept figcaption { padding: 6px 10px; font-size: 11px; line-height: 1.4; color: var(--color-muted, #536273); background: var(--color-surface, #fff); }
