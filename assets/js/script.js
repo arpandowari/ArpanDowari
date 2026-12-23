@@ -1,3 +1,78 @@
+/* Testimonial carousel: native scroll-snap, independent of legacy plugins. */
+(function () {
+    function initFeedback() {
+        var section = document.getElementById('reviews');
+        if (!section) return;
+        var track = section.querySelector('.feedback-track');
+        var controls = section.querySelector('.feedback-controls');
+        if (!track || !controls) return;
+        var cards = Array.from(track.querySelectorAll('.testimonial-card'));
+        var prev = controls.querySelector('[data-feedback-prev]');
+        var next = controls.querySelector('[data-feedback-next]');
+        var toggle = controls.querySelector('[data-feedback-toggle]');
+        var toggleText = toggle.querySelector('[data-feedback-toggle-text]');
+        var count = section.querySelector('[data-feedback-count]');
+        if (cards.length < 2) return;
+        var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var paused = motion.matches;
+        var hovering = false;
+        var timer;
+        function updateToggle() {
+            toggle.dataset.paused = String(paused);
+            toggle.setAttribute('aria-label', paused ? 'Play automatic scrolling' : 'Pause automatic scrolling');
+            toggleText.textContent = paused ? 'Play' : 'Pause';
+        }
+        function visibleCards() {
+            var bounds = track.getBoundingClientRect();
+            return cards.map(function(card, i) {
+                var r = card.getBoundingClientRect();
+                var overlap = Math.min(r.right, bounds.right) - Math.max(r.left, bounds.left);
+                return overlap >= r.width * 0.5 ? i + 1 : 0;
+            }).filter(Boolean);
+        }
+        function updateCount() {
+            var shown = visibleCards();
+            if (!shown.length) return;
+            count.textContent = shown[0] + (shown.length > 1 ? '–' + shown[shown.length-1] : '') + ' of ' + cards.length;
+        }
+        function scrollByCard(direction) {
+            var limit = track.scrollWidth - track.clientWidth;
+            if (limit <= 1) return;
+            var style = getComputedStyle(track);
+            var step = cards[0].getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+            var pos = track.scrollLeft;
+            var target = direction > 0 && pos >= limit - 2 ? 0 : direction < 0 && pos <= 2 ? limit : Math.max(0, Math.min(limit, pos + direction * step));
+            track.scrollTo({left: target, behavior: motion.matches ? 'auto' : 'smooth'});
+        }
+        function restart() {
+            clearInterval(timer);
+            if (!paused) timer = setInterval(function () {
+                var bounds = section.getBoundingClientRect();
+                if (!document.hidden && !hovering && !section.contains(document.activeElement) &&
+                    bounds.bottom > 0 && bounds.top < window.innerHeight) scrollByCard(1);
+            }, 6500);
+        }
+        function stop() { paused = true; updateToggle(); restart(); }
+        prev.addEventListener('click', function(){ stop(); scrollByCard(-1); });
+        next.addEventListener('click', function(){ stop(); scrollByCard(1); });
+        toggle.addEventListener('click', function(){ paused = !paused; updateToggle(); restart(); });
+        track.addEventListener('keydown', function(event) {
+            if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); stop(); scrollByCard(event.key === 'ArrowLeft' ? -1 : 1); }
+        });
+        track.addEventListener('pointerdown', stop, {passive:true});
+        track.addEventListener('scroll', updateCount, {passive:true});
+        section.addEventListener('mouseenter', function(){ hovering = true; });
+        section.addEventListener('mouseleave', function(){ hovering = false; });
+        window.addEventListener('resize', updateCount);
+        if (motion.addEventListener) motion.addEventListener('change', function(event){ if(event.matches) stop(); });
+        controls.hidden = false;
+        count.hidden = false;
+        updateToggle(); updateCount(); restart();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFeedback);
+    else initFeedback();
+}());
+
 $(function () {    
 // Navigation 
     $('.site-navigation').affix({
