@@ -2368,12 +2368,14 @@ h2, .site-section h2, .section-diff-title h2 {
 #reviews .feedback-toggle .feedback-play-icon { display:none; }
 #reviews .feedback-toggle[data-paused="true"] .feedback-pause-icon { display:none; }
 #reviews .feedback-toggle[data-paused="true"] .feedback-play-icon { display:block; }
-#reviews .feedback-track { --feedback-gap:16px; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - var(--feedback-gap)) / 2); gap:var(--feedback-gap); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding:2px 0 8px; text-align:left; }
-#reviews .testimonial-card { display:flex; flex-direction:column; justify-content:space-between; min-width:0; gap:12px; background:var(--color-bg); border:0; border-radius:3px; padding:16px 18px; box-shadow:none; scroll-snap-align:start; transform:none; }
+#reviews .feedback-track { --feedback-gap:16px; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - var(--feedback-gap)) / 2); gap:var(--feedback-gap); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none; padding:2px 0; text-align:left; }
+#reviews .testimonial-card { display:flex; flex-direction:column; justify-content:flex-start; min-width:0; gap:14px; background:var(--color-bg); border:0; border-radius:3px; padding:20px; box-shadow:none; scroll-snap-align:start; transform:none; }
 #reviews .testimonial-card blockquote { margin:0; padding:0; border:0; font-size:14px; font-style:normal; line-height:1.65; color:var(--color-text-muted); overflow-wrap:anywhere; }
-#reviews .testimonial-card footer { padding:0; border:0; background:transparent; text-align:left; }
+#reviews .feedback-track::-webkit-scrollbar { display:none; }
+#reviews .feedback-author { display:flex; align-items:center; gap:12px; padding:0; border:0; background:transparent; text-align:left; }
+#reviews .feedback-author img { display:block; width:52px; height:52px; flex:0 0 52px; object-fit:cover; border-radius:50%; }
 #reviews .testimonial-card cite { display:block; color:var(--color-dark); font-size:14px; font-style:normal; font-weight:600; }
-#reviews .testimonial-card footer span { display:block; margin-top:3px; color:var(--color-text-muted); font-size:12px; }
+#reviews .feedback-author span { display:block; margin-top:3px; color:var(--color-text-muted); font-size:12px; }
 #reviews .feedback-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; }
 #reviews .feedback-count,#reviews .review-profile-link { margin:0; color:var(--color-text-muted); font-size:12px; text-align:left; }
 #reviews .review-profile-link a { color:var(--color-primary); text-decoration:underline; }
@@ -2426,3 +2428,11 @@ body.modal-open .wp { display: none !important; }
   .project-modal .modal-title { font-size: 17px !important; }
   .site-section .section-subtitle { font-size: 14px !important; padding: 0 8px; }
 }
+
+/* Equal-height contact cards; keep the form outside this grid. */
+#contact .contact-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 0 30px; }
+#contact .contact-card-grid::before,#contact .contact-card-grid::after { display:none; }
+#contact .contact-card-grid > .col-sm-4 { float:none; width:auto; min-width:0; padding:0; display:flex; }
+#contact .contact-card-grid .contact-info-card { flex:1; min-width:0; margin:0; padding:20px 16px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+#contact .contact-card-grid .contact-info-card p { overflow-wrap:anywhere; }
+@media (max-width:767px) { #contact .contact-card-grid { grid-template-columns:minmax(0,1fr); gap:12px; } }
