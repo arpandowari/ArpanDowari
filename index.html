@@ -160,7 +160,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css?v=20261222-flat">
     <!-- Professional Solid Color UI/UX Stylesheet -->
-    <link rel="stylesheet" href="assets/css/professional.css?v=20261222-flat">
+    <link rel="stylesheet" href="assets/css/professional.css?v=20261223-projects">
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
@@ -1047,141 +1047,98 @@
         <!-- Portfolio/Works section --> 
         <section class="site-section section-works" id="works">
             <div class="container">
-                <h2>RECENT WORKS</h2>
-                <p class="section-subtitle"><span>EXPLORE MY FEATURED PROJECTS &amp; WEB APPLICATIONS</span></p>
-
-                <div class="portfolio">
-                    <ul class="portfolio-sorting list-inline">
-                        <li><a href="#" class=" active" data-group="all">all</a></li>
-                        <li><a href="#" class="" data-group="webdev">Web Development</a></li>
-                        <li><a href="#" class="" data-group="webdesign">Web Design</a></li>
-                        <li><a href="#" class="" data-group="mobileapps">Mobile apps</a></li>
-                    </ul><!-- /.portfolio-sorting  -->
-
-                    <div id="grid">
-                        
-                        <!-- Portfolio item 1 --> 
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-1.jpg" alt="Mobile Shop POS Software" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>Mobile Shop POS</h3>
-                                    <p>Laravel, MySQL &amp; JS</p>
-                                </div><!-- /.portfolio-info  -->
+                <h2>Recent works</h2>
+                <p class="section-subtitle"><span>Explore my featured projects and web applications</span></p>
+                <div class="portfolio project-gallery">
+                    <div class="project-filters" role="group" aria-label="Filter projects">
+                        <button type="button" class="project-filter active" data-group="all" aria-pressed="true" aria-controls="grid">All projects</button>
+                        <button type="button" class="project-filter" data-group="webdev" aria-pressed="false" aria-controls="grid">Web development</button>
+                        <button type="button" class="project-filter" data-group="webdesign" aria-pressed="false" aria-controls="grid">Web design</button>
+                        <button type="button" class="project-filter" data-group="mobileapps" aria-pressed="false" aria-controls="grid">Mobile apps</button>
+                    </div>
+                    <p id="project-filter-status" class="sr-only" aria-live="polite">8 projects shown</p>
+                    <div id="grid" class="project-grid">
+                        <article class="project-card" data-group="webdev">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-1.jpg" alt="Mobile Shop POS Software" loading="lazy" decoding="async">
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 2 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-2.jpg" alt="Online Aptitude Test Platform" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem2">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>Aptitude Platform</h3>
-                                    <p>PHP, MySQL &amp; Bootstrap</p>
-                                </div><!-- /.portfolio-info  -->
+                            <div class="project-card-body">
+                                <h3>Mobile Shop POS</h3>
+                                <p>Laravel, MySQL &amp; JS</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem1" aria-label="View Mobile Shop POS project details">View project <span aria-hidden="true">→</span></button>
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 3 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-4.jpg" alt="Online Learning Platform" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem3">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>Learning Platform</h3>
-                                    <p>Laravel &amp; MySQL</p>
-                                </div><!-- /.portfolio-info  -->
+                        </article>
+                        <article class="project-card" data-group="webdev">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-2.jpg" alt="Online Aptitude Test Platform" loading="lazy" decoding="async">
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 4 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-3.jpg" alt="FileBuddy Cloud Storage Platform" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem4">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>FileBuddy Storage</h3>
-                                    <p>PHP, MySQL &amp; AJAX</p>
-                                </div><!-- /.portfolio-info  -->
+                            <div class="project-card-body">
+                                <h3>Aptitude Platform</h3>
+                                <p>PHP, MySQL &amp; Bootstrap</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem2" aria-label="View Aptitude Platform project details">View project <span aria-hidden="true">→</span></button>
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 5 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdesign"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-5.jpg" alt="College Institutional Web Portal" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem5">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>College Portal</h3>
-                                    <p>HTML5, CSS3 &amp; Bootstrap</p>
-                                </div><!-- /.portfolio-info  -->
+                        </article>
+                        <article class="project-card" data-group="webdev">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-4.jpg" alt="Online Learning Platform" loading="lazy" decoding="async">
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 6 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-6.jpg" alt="Automated Evaluation Engine" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem6">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>Evaluation Engine</h3>
-                                    <p>PHP, Laravel &amp; APIs</p>
-                                </div><!-- /.portfolio-info  -->
+                            <div class="project-card-body">
+                                <h3>Learning Platform</h3>
+                                <p>Laravel &amp; MySQL</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem3" aria-label="View Learning Platform project details">View project <span aria-hidden="true">→</span></button>
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 7 -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdesign"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/portfolio-7.jpg" alt="E-Commerce Storefront UI" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem7">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>E-Commerce UI</h3>
-                                    <p>Tailwind CSS &amp; JS</p>
-                                </div><!-- /.portfolio-info  -->
+                        </article>
+                        <article class="project-card" data-group="webdev">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-3.jpg" alt="FileBuddy Cloud Storage Platform" loading="lazy" decoding="async">
                             </div>
-                        </div><!-- /.col-md-3  -->
-                        <!-- Portfolio item 8: ArpaVibe App -->
-                        <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["mobileapps"]'>
-                            <div class="portfolio-item">
-                                <div class="portfolio-item-thumb">
-                                    <img src="assets/img/arpavibe-banner.jpg" alt="ArpaVibe - Stream Music by Mood &amp; Android Music Player App" class="img-res" loading="lazy" decoding="async">
-                                    <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem8">
-                                        <i class="fa fa-plus"></i>
-                                    </a>
-                                </div><!-- /.portfolio-item-thumb  -->
-                                <div class="portfolio-info">
-                                    <h3>ArpaVibe App</h3>
-                                    <p>Music Streaming &amp; Player</p>
-                                </div><!-- /.portfolio-info  -->
+                            <div class="project-card-body">
+                                <h3>FileBuddy Storage</h3>
+                                <p>PHP, MySQL &amp; AJAX</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem4" aria-label="View FileBuddy Storage project details">View project <span aria-hidden="true">→</span></button>
                             </div>
-                        </div><!-- /.col-md-3  -->
-
-                    </div><!-- /#grid -->
+                        </article>
+                        <article class="project-card" data-group="webdesign">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-5.jpg" alt="College Institutional Web Portal" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-card-body">
+                                <h3>College Portal</h3>
+                                <p>HTML5, CSS3 &amp; Bootstrap</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem5" aria-label="View College Portal project details">View project <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                        <article class="project-card" data-group="webdev">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-6.jpg" alt="Automated Evaluation Engine" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-card-body">
+                                <h3>Evaluation Engine</h3>
+                                <p>PHP, Laravel &amp; APIs</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem6" aria-label="View Evaluation Engine project details">View project <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                        <article class="project-card" data-group="webdesign">
+                            <div class="project-card-media">
+                                <img src="assets/img/portfolio-7.jpg" alt="E-Commerce Storefront UI" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-card-body">
+                                <h3>E-Commerce UI</h3>
+                                <p>Tailwind CSS &amp; JS</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem7" aria-label="View E-Commerce UI project details">View project <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                        <article class="project-card" data-group="mobileapps">
+                            <div class="project-card-media project-card-media--logo">
+                                <img src="assets/img/arpavibe-banner.jpg" alt="ArpaVibe - Stream Music by Mood &amp; Android Music Player App" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-card-body">
+                                <h3>ArpaVibe App</h3>
+                                <p>Music Streaming &amp; Player</p>
+                                <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem8" aria-label="View ArpaVibe App project details">View project <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section><!-- /.section-works -->
@@ -1566,9 +1523,6 @@
     <!-- Easing JS -->
     <script src="assets/js/jquery.easing.min.js"></script>
 
-    <!-- Shuffle JS -->
-    <script src="assets/js/jquery.shuffle.min.js"></script>
-
     <!-- Slick Carousel JS -->
     <script src="assets/js/slick.min.js"></script>
 
@@ -1577,7 +1531,7 @@
 
     <!-- Custom JS -->
     <script src="assets/js/typed.umd.js"></script>
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=20261223-projects"></script>
    
   
 </body>
