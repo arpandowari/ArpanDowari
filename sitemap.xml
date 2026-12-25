@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://arpandowari.github.io/ArpanDowari/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <image:image>
@@ -37,9 +37,9 @@
   </url>
   <url><loc>https://arpandowari.github.io/ArpanDowari/blog/</loc></url>
   <url><loc>https://arpandowari.github.io/ArpanDowari/blog/epp-response-codes-php/</loc></url>
-  <url><loc>https://arpandowari.github.io/ArpanDowari/services/web-development/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://arpandowari.github.io/ArpanDowari/services/web-design/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://arpandowari.github.io/ArpanDowari/services/app-development/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://arpandowari.github.io/ArpanDowari/services/web-development/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://arpandowari.github.io/ArpanDowari/services/web-design/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://arpandowari.github.io/ArpanDowari/services/app-development/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://arpandowari.github.io/ArpanDowari/blog/mondal-telecom-mobile-shop-website/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://arpandowari.github.io/ArpanDowari/blog/online-aptitude-platform-case-study/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://arpandowari.github.io/ArpanDowari/blog/mobile-website-redesign-checklist/</loc><lastmod>2026-12-24</lastmod></url>
