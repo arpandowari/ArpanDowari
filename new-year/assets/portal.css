@@ -6,3 +6,21 @@
 .directory{margin-bottom:20px;background:#fff;border:1px solid var(--line);border-radius:7px}.directory>header{display:flex;justify-content:space-between;align-items:center;padding:13px 17px;border-bottom:1px solid var(--line);gap:12px}.directory>header h2{font-size:15px;font-weight:650}.directory>header p{color:var(--muted);font-size:12px;margin-top:2px}.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}.module-link{display:flex;align-items:center;gap:10px;padding:13px 11px;border:1px solid #e4e7ec;border-radius:5px;background:#fafbfc;min-width:0}.module-link:hover{border-color:#a0b5ce;background:#f2f6fa}.module-icon{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:5px;background:#e9eef5;color:#344e73;font-size:19px}.module-link div{min-width:0;flex:1}.module-link strong{display:block;font-weight:600;font-size:13px;line-height:1.3;color:#25364e}.module-link small{display:block;font-size:11px;color:#647083;line-height:1.35;margin-top:3px}.module-arrow{color:#6d829d;font-size:20px;line-height:1;flex:none}.side nav a{min-height:36px;white-space:normal}.side nav a span{flex:none}.side .nav-group{padding-top:10px}.side nav a.active{box-shadow:inset 0 0 0 1px #405570}.side nav{padding-bottom:15px}.side .brand{position:sticky;top:0;background:#172236;z-index:2}.side-foot{position:relative}.topbar .button{white-space:nowrap}
 @media(max-width:1000px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}.module-link{padding:9px 7px;gap:6px;align-items:start}.module-icon{width:23px;height:23px;font-size:15px}.module-link strong{font-size:12px}.module-link small{font-size:10px}.module-arrow{display:none}.topbar .section-label{font-size:11px}.topbar .row{gap:5px}.topbar .button.small{padding:5px 7px}.directory>header{padding:10px}.directory>header .tag{white-space:nowrap;font-size:9px}}
+/* Romantic user and sign-in experience. Admin keeps its existing professional dashboard. */
+body[data-edition="romance"]{--navy:#6a203b;--sidebar:#56263a;--ink:#492e3a;--muted:#816571;--line:#e7d7d8;--paper:#fffdf9;--surface:#fcf7f3;--blue:#963557;--gold:#b95f7d;background:var(--surface);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+body[data-edition="romance"] .auth-side,body[data-edition="romance"] .side{background:#65233d;color:#fff1eb}
+body[data-edition="romance"] .brand b{color:#f5bdc9}
+body[data-edition="romance"] .auth-art h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:#f7d0d5;letter-spacing:-1.2px}
+body[data-edition="romance"] .auth-center h1,body[data-edition="romance"] .page-title h1{font-family:"Playfair Display",Georgia,serif;color:#653249;font-weight:600}
+body[data-edition="romance"] .button:not(.secondary):not(.danger){background:#8c2e4e;color:#fff}
+body[data-edition="romance"] .button:not(.secondary):not(.danger):hover{background:#6a203b}
+body[data-edition="romance"] .button.secondary{color:#843e56;border-color:#dfc5ce;background:#fffaf7}
+body[data-edition="romance"] .side nav a.active{background:#914261;color:#fff;border-color:#e0a3b7}
+body[data-edition="romance"] .side nav a:hover{background:#79364f}
+body[data-edition="romance"] .link{color:#943756}
+body[data-edition="romance"] .panel,body[data-edition="romance"] .statbar,body[data-edition="romance"] .message-card,body[data-edition="romance"] .theme-box{border-color:#e7d7d8}
+body[data-edition="romance"] .avatar{background:#f4dce4;color:#87364e}
+body[data-edition="romance"] .theme-icon{color:#a83c65}
+body[data-edition="romance"] .quick a:hover{background:#f9ebee}
+body[data-edition="romance"] .topbar,body[data-edition="romance"] .panel{background:#fffdf9}
+body[data-edition="romance"] .auth-main{background:#fffaf6}
