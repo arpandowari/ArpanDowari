@@ -24,3 +24,10 @@ body[data-edition="romance"] .theme-icon{color:#a83c65}
 body[data-edition="romance"] .quick a:hover{background:#f9ebee}
 body[data-edition="romance"] .topbar,body[data-edition="romance"] .panel{background:#fffdf9}
 body[data-edition="romance"] .auth-main{background:#fffaf6}
+body[data-edition="romance"] .user-directory{border-color:#e7d7d8;background:#fffdf9}
+body[data-edition="romance"] .user-directory .module-link{border-color:#eadadc;background:#fffaf7;min-height:78px}
+body[data-edition="romance"] .user-directory .module-link:hover{background:#f9ebee;border-color:#c798a8}
+body[data-edition="romance"] .user-directory .module-icon{background:#f3dfe5;color:#963557}
+body[data-edition="romance"] .user-directory .module-link small{color:#80606d}
+body[data-edition="romance"] .plan-price{font:600 31px "Playfair Display",Georgia,serif;color:#87314f;margin-bottom:10px}
+body[data-edition="romance"] .side-foot .button{width:100%;margin-top:8px}
