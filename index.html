@@ -1000,8 +1000,23 @@
                         <button type="button" class="project-filter" data-group="mobileapps" aria-pressed="false" aria-controls="grid">Mobile apps</button>
                         <button type="button" class="project-filter" data-group="socialmedia" aria-pressed="false" aria-controls="grid">Social media</button>
                     </div>
-                    <p id="project-filter-status" class="sr-only" aria-live="polite">9 projects shown</p>
+                    <p id="project-filter-status" class="sr-only" aria-live="polite">10 projects shown</p>
                     <div id="grid" class="project-grid">
+                        <article id="monerkham" class="project-card" data-group="webdev">
+                            <div class="project-card-media project-card-media--logo">
+                                <img src="https://monerkham.arpandowari.site/assets/share-card.png?v=monerkham-1" alt="MonerKham — personalized wishes, letters and secret messages" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="project-card-body">
+                                <span class="project-category">Web development</span>
+                                <h3>MonerKham</h3>
+                                <p>Interactive greeting cards, personal letters, anonymous wishes and friendship quizzes.</p>
+                                <p class="project-stack">Laravel, PHP, MySQL &amp; JavaScript</p>
+                                <div class="project-social-links">
+                                    <button type="button" class="project-details" data-toggle="modal" data-target="#portfolioItem10" aria-label="View MonerKham project details">View project <span aria-hidden="true">→</span></button>
+                                    <a class="project-details" href="https://monerkham.arpandowari.site/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </div>
+                        </article>
                         <article class="project-card" data-group="webdev">
                             <div class="project-card-media">
                                 <img src="assets/img/portfolio-1.jpg" alt="" loading="lazy" decoding="async">
@@ -1439,6 +1454,28 @@
             </div><!-- /.modal-content -->
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
+
+    <!-- MonerKham project -->
+    <div id="portfolioItem10" class="modal fade project-modal" role="dialog" tabindex="-1" aria-labelledby="portfolioItem10Title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="project-modal-heading"><span class="project-modal-category">Web development</span><h4 class="modal-title" id="portfolioItem10Title">MonerKham — Personalized Wishes &amp; Letters</h4></div>
+                    <button type="button" class="project-modal-close" data-dismiss="modal" aria-label="Close project details"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <figure class="project-modal-image project-modal-image--logo"><img class="img-res" src="https://monerkham.arpandowari.site/assets/share-card.png?v=monerkham-1" alt="MonerKham greeting card platform" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+                    <section class="project-detail-section"><h5>Project overview</h5><p>An independent web application for creating and sharing heartfelt greeting cards, personal letters and anonymous wishes for special occasions. The platform brings sender-created experiences and shareable links together in a responsive interface.</p></section>
+                    <section class="project-detail-section"><h5>Key features</h5><ul><li>Personalized interactive greetings and letters for different occasions.</li><li>Photo-based greeting cards, previews and shareable links.</li><li>Anonymous messages and friendship quizzes.</li><li>Mobile-friendly creation studio with English, Hindi and Bengali language options.</li></ul></section>
+                    <section class="project-detail-section"><h5>Tech stack</h5><p>Laravel, PHP, MySQL, Blade templates, HTML, CSS and JavaScript.</p></section>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="project-modal-secondary" data-dismiss="modal">Close</button>
+                    <a href="https://monerkham.arpandowari.site/" target="_blank" rel="noopener noreferrer" class="btn">Visit MonerKham</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Bootstrap core JavaScript
     ================================================== -->
