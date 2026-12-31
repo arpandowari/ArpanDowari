@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Timezones: UTC to IST | Arpan Dowari</title>
+<meta name="description" content="Store Laravel timestamps in UTC, display Asia/Kolkata (IST), validate local scheduling inputs and filter daily reports without double conversion.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arpandowari.github.io/ArpanDowari/blog/laravel-timezone-utc-ist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Laravel timezone guide: store UTC, display IST">
+<meta property="og:description" content="Store Laravel timestamps in UTC, display Asia/Kolkata (IST), validate local scheduling inputs and filter daily reports without double conversion.">
+<meta property="og:url" content="https://arpandowari.github.io/ArpanDowari/blog/laravel-timezone-utc-ist/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Laravel timezone guide: store UTC, display IST","description":"Store Laravel timestamps in UTC, display Asia/Kolkata (IST), validate local scheduling inputs and filter daily reports without double conversion.","datePublished":"2026-12-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://arpandowari.github.io/ArpanDowari/blog/laravel-timezone-utc-ist/"},"author":{"@type":"Person","name":"Arpan Dowari","url":"https://arpandowari.github.io/ArpanDowari/"},"inLanguage":"en"}</script>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="../../">Arpan Dowari</a><nav aria-label="Main navigation"><a href="../../">Portfolio</a><a href="../">Blog</a><a href="../../#contact">Contact</a></nav></div></header>
+<main class="article">
+<a href="../">← All articles</a>
+<article>
+<p class="eyebrow">Technical guide · PHP &amp; Laravel</p>
+<h1>Laravel timezone guide: store UTC, display IST</h1>
+<p class="meta"><time datetime="2026-12-31">31 December 2026</time> · Arpan Dowari</p>
+<p class="lead">An Indian business dashboard should show India Standard Time (IST), but that does not mean every timestamp should be stored in local time. When a Laravel app handles bookings, audit events, deadlines or scheduled content, keep a consistent UTC storage convention and convert at the boundaries. This guide uses synthetic examples to explain the conversion, daily-report queries and checks that help prevent a five-and-a-half-hour error.</p>
+
+<h2>1. Decide what kind of time you are storing</h2>
+<p>First separate an instant, such as an order's creation time, from a calendar date or a recurring local appointment. An instant has one location on the timeline. A date such as a birthday has no hour or timezone. A recurring meeting at 9 AM is a local rule; its UTC equivalent may depend on the date.</p>
+<ul>
+<li><strong>Instant:</strong> store a UTC datetime, for example a scheduled publication or transaction timestamp.</li>
+<li><strong>Calendar date:</strong> use a date-only field when the business meaning is a date rather than a precise time.</li>
+<li><strong>Recurring local appointment:</strong> retain the local rule and IANA timezone name, such as <code>Asia/Kolkata</code>, then calculate each occurrence.</li>
+</ul>
+<p>For example, the instant midnight in Kolkata on 1 January 2027 is 31 December 2026 at 18:30 UTC. These are two ways to describe the same instant, not different scheduled events. A birthday of 1 January remains a date-only value and should not be moved to the previous day by timezone arithmetic.</p>
+
+<h2>2. Keep Laravel and database storage consistent</h2>
+<p>Laravel's <a href="https://laravel.com/docs/12.x/eloquent-mutators#date-casting">Eloquent date-casting documentation</a> recommends UTC as the application's timezone and a UTC convention for stored dates. For a new project, keep the timezone in <code>config/app.php</code> as UTC; use a named, application-specific display setting or a validated per-user timezone for presentation. An Eloquent date cast does not repair timestamps that were previously saved under a different convention.</p>
+<p>In MySQL, verify the column types and connection timezone. The <a href="https://dev.mysql.com/doc/refman/8.4/en/datetime.html">MySQL datetime reference</a> explains that TIMESTAMP is converted according to the session timezone when written or read, while DATETIME stores date and clock fields without that automatic retrieval-time conversion. A DATETIME column is only UTC if your application consistently writes UTC values to it.</p>
+<pre><code>SELECT @@session.time_zone, @@global.time_zone,
+       NOW(), UTC_TIMESTAMP();</code></pre>
+<p>Run this read-only diagnostic from the relevant application connection when investigating discrepancies, not just from an unrelated database console. A UTC application configuration alone does not prove the database connection is also using UTC. Ensure the connection is configured for UTC, including when workers write records. Avoid changing the server-wide setting on a shared host without understanding other applications' expectations.</p>
+
+<h2>3. Convert a local scheduling input once</h2>
+<p>An HTML datetime-local input does not include an offset. If your interface promises Kolkata time, interpret its submitted date and time as Asia/Kolkata on the server rather than letting the host's default timezone decide. Validate it, convert the result to UTC, and save the converted value. The following fixed-timezone example can be adapted to a validated form request.</p>
+<pre><code>$input = '2027-01-01T00:00';
+$local = DateTimeImmutable::createFromFormat(
+    '!Y-m-d\TH:i',
+    $input,
+    new DateTimeZone('Asia/Kolkata')
+);
+$errors = DateTimeImmutable::getLastErrors();
+
+if ($local === false
+    || ($errors !== false &amp;&amp;
+        ($errors['warning_count'] || $errors['error_count']))
+    || $local-&gt;format('Y-m-d\TH:i') !== $input) {
+    throw new InvalidArgumentException('Invalid local time');
+}
+
+$utc = $local-&gt;setTimezone(new DateTimeZone('UTC'));
+// 2026-12-31 18:30:00 +00:00</code></pre>
+<p>Validate the form input's type, length and format before parsing, and report validation errors to the user. This example rejects normalized invalid dates such as 31 February instead of silently accepting the next month. For a dynamic timezone, validate the timezone identifier too; locations with daylight-saving changes need an explicit policy for repeated or nonexistent local times. See the PHP manuals for <a href="https://www.php.net/manual/en/datetimeimmutable.createfromformat.php">parsing input dates</a> and <a href="https://www.php.net/manual/en/datetimeimmutable.settimezone.php">changing display timezones</a>.</p>
+<p>For an API that already receives an offset-qualified timestamp, parse that offset and convert the instant to UTC. Do not take its clock fields and reinterpret them as Kolkata time.</p>
+
+<h2>4. Display IST without changing the instant</h2>
+<p>In Laravel, model timestamp fields are usually Carbon date objects. For a custom scheduled date attribute, use a date cast. Then convert a copy for display so the original value is not unintentionally altered. Here, a hypothetical published record has a non-null UTC date attribute:</p>
+<pre><code>// In the model:
+protected function casts(): array
+{
+    return ['publish_at' =&gt; 'immutable_datetime'];
+}
+
+// In a view model or presenter:
+$label = $post-&gt;publish_at
+    -&gt;setTimezone('Asia/Kolkata')
+    -&gt;format('d M Y, h:i A T');
+
+// 01 Jan 2027, 12:00 AM IST</code></pre>
+<p>What matters is that the converted label describes the same instant. Keep the machine-readable UTC field in your API responses. If you send a human-readable label as well, make clear that it is Kolkata time. Check the browser, email templates and administrator screens together; otherwise a dashboard might show IST while a confirmation email shows an unlabelled UTC time.</p>
+<p>When using a mutable date object such as Carbon, create a copy before converting it if other code still needs the original representation.</p>
+
+<h2>5. Filter reports using the user's local day</h2>
+<p>A daily report often needs local midnight-to-midnight boundaries, not the UTC calendar date. Calculate those boundaries in the display timezone first, then convert both to UTC for a range query. A start-inclusive, end-exclusive interval avoids overlapping the next day's records at midnight and works with fractional seconds.</p>
+<pre><code>use Carbon\CarbonImmutable;
+
+$startLocal = CarbonImmutable::parse(
+    '2027-01-01 00:00:00',
+    'Asia/Kolkata'
+);
+$endLocal = $startLocal-&gt;addDay();
+
+$startUtc = $startLocal-&gt;utc();
+$endUtc = $endLocal-&gt;utc();
+
+$events = Event::query()
+    -&gt;where('created_at', '&gt;=', $startUtc)
+    -&gt;where('created_at', '&lt;', $endUtc)
+    -&gt;get();</code></pre>
+<p>Assuming UTC storage and a UTC database connection, this query includes the interval from 31 December at 18:30 UTC to 1 January at 18:30 UTC, excluding the latter boundary. A database index on <code>created_at</code> can support a direct range comparison without applying a date function to each timestamp. Check your actual query plan before making performance claims.</p>
+<p>For a scheduled event, compare UTC instants in the publishing worker as well. A polling worker may execute a task after its intended time; the timezone conversion is not a guarantee of exact execution. Use appropriate locking or idempotency to avoid executing the same scheduled action twice.</p>
+
+<h2>6. Diagnose old data before migrating anything</h2>
+<p>A five-hour-thirty-minute difference is a clue, not proof that rows need to be changed. Existing records may already be UTC while an administrator's tool displays local time. Alternatively, legacy DATETIME values may be local clock values with no recorded timezone. Start with a backup and a small sample of events whose true times can be established from a trustworthy reference.</p>
+<ul>
+<li>Check the Laravel application timezone, PHP runtime and actual database session timezone.</li>
+<li>Review the column type and every write path, including imports, queued jobs and database-generated timestamps.</li>
+<li>Classify confirmed UTC and confirmed local values separately. If a row's original convention cannot be established, do not guess based on its apparent offset.</li>
+<li>Rehearse an explicit, repeatable migration against an isolated copy and compare before-and-after instants. Preserve original values or a rollback path.</li>
+</ul>
+<p>Test the two boundaries of a Kolkata day. A record at <code>2026-12-31 18:29:59 UTC</code> belongs to 31 December in Kolkata, while one second later belongs to 1 January. Test the corresponding end boundary too, an invalid input date, and a save-load-display round trip. The output should not gain an extra 5 hours and 30 minutes on repeated rendering.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Should an existing application change its timezone setting immediately?</strong> Not until storage conventions, database connections, scheduled jobs and existing records have been reviewed. Configuration changes can alter interpretation without correcting the data.</p>
+<p><strong>Can the app return both UTC and IST?</strong> Yes. One offset-qualified timestamp is enough for machine processing; a second explicitly labelled display string can help a user.</p>
+<p><strong>Should UTC be applied to a delivery date with no delivery time?</strong> No. When the business rule is a local calendar date, preserve it as a date and apply a timezone only if you need to calculate an actual deadline or interval.</p>
+<div class="note"><strong>Implementation rule:</strong> Interpret local input once, store the resulting UTC instant, compare UTC boundaries, and convert a copy when presenting it to a human.</div>
+<p>For more practical PHP integration guidance, see <a href="../epp-response-codes-php/">debugging EPP response codes in PHP</a>. Explore <a href="../../services/web-development/">web development in Kolkata</a> for PHP and Laravel projects, or return to the <a href="../">developer blog</a> for more technical notes.</p>
+</article>
+<p><a href="../">More developer articles</a> · <a href="../../">Portfolio</a></p>
+</main>
+<footer><div class="foot"><span>Arpan Dowari · Developer blog</span><a href="../../">Explore the portfolio</a></div></footer>
+</body>
+</html>
